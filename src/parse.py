@@ -2,12 +2,18 @@ import csv
 import sys
 import numpy as np
 
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_PATH = BASE_DIR / "data.csv"
+THETA_PATH = BASE_DIR / "theta.txt"
+
 def parse_dataset() -> tuple:
     miles: list[float] = []
     prices: list[float] = []
 
     try:
-        with open('../data.csv', 'r') as dataset:
+        with open('data.csv', 'r') as dataset:
             reader = csv.reader(dataset)
             next(reader)
 
@@ -17,16 +23,14 @@ def parse_dataset() -> tuple:
                         miles.append(float(row[0]))
                         prices.append(float(row[1]))
                     else:
-                        raise ValueError("Error: the row must contain two columns")
+                        raise ValueError("[ERROR]: the row must contain two columns")
     
                 except ValueError:
-                    print("Error: the file must contain only numerical values")
+                    print("[ERROR]: the file must contain only numerical values")
                     sys.exit(1)
 
-            print("file opened sucessfully")
-
-    except FileNotFoundError, PermissionError, StopIteration:
-        print("Error: failed to load data")
+    except (FileNotFoundError, PermissionError, StopIteration):
+        print("[ERROR]: failed to load data")
         sys.exit(1)
 
 

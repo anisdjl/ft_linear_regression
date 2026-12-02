@@ -1,14 +1,13 @@
 import numpy as np
-from parse import parse_dataset
+from parse import parse_dataset, THETA_PATH, DATA_PATH
 import sys
-
 
 def predict() -> None:
     theta_a = 0
     theta_b = 0
 
     try:
-        with open('../theta.txt', 'r') as theta_values:
+        with open(THETA_PATH, 'r') as theta_values:
             lines = theta_values.readlines()
             
             if len(lines) == 2:
@@ -17,12 +16,10 @@ def predict() -> None:
                     theta_b = float(lines[1])
 
                 except ValueError:
-                    print("Error: thetas must be numerical")
+                    print("[ERROR]: thetas must be numerical")
 
     except FileNotFoundError, PermissionError, StopIteration:
-        print("Error: no thetas yet, using default values")
-
-    print(f"theta a = {theta_a}, theta b = {theta_b}")
+        print("[INFO]: no thetas yet, using default values")
 
     try:
         mileage = input("Enter a mileage: ")
@@ -31,7 +28,7 @@ def predict() -> None:
             raise ValueError()
 
     except ValueError:
-        print("Error: can't predict the price, the mileage must be a positive numerical value")
+        print("[ERROR]: can't predict the price, the mileage must be a positive numerical value")
         sys.exit(1)
 
     except KeyboardInterrupt, EOFError:
